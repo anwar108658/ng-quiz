@@ -1,0 +1,10 @@
+:host ::ng-deep .p-drawer {
+    background-image: linear-gradient(rgba(0,0,0,0.7)),url('../../public/assets/bg.png');
+    background-repeat: no-repeat;
+    background-size:100% 100%;
+}
+.bg{
+    background-image: linear-gradient(rgba(0,0,0,0.7)),url('https://wallpapers.com/images/hd/professional-background-0rvi0y9hjbs1yq1q.jpg');
+    background-repeat: no-repeat;
+    background-size:100% 100%;
+}
