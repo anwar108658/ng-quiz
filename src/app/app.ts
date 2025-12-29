@@ -22,24 +22,10 @@ export class App {
   }
   drawer:boolean = true;
   name = new FormControl('',[Validators.required]);
+  isGetResult:boolean = false
   QuizQuestion:any;
 
-  // error message
-  showError() {
-    this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Please Enter Your Name' });
-  }
-
-  // start Game
-  startQuizfunc(){
-    if (this.name.valid) {
-      this.drawer=false
-    }else{
-      this.showError()
-    }
-  }
-
   // Quiz Question Array
-
    Quiz = [
   {
     id:1,
@@ -76,37 +62,50 @@ export class App {
     correct: 1
   }
 ];
+num = this.Quiz.length
+  // error message
+  showError() {
+    this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Please Enter Your Name' });
+  }
+
+  // start Game
+  startQuizfunc(){
+    if (this.name.valid) {
+      this.drawer=false
+    }else{
+      this.showError()
+    }
+  }
+
 
 // Quiz mutated Array
-
-mutatedQuiz = []
+mutatedQuiz: any[] = []
 
 // generate Random Question 
 
 generateRandomQ(){
-  if (this.Quiz.length == 0) {
-    console.log("first")
-    return
-  }
-  console.log(this.Quiz.length)
+  // console.log(this.Quiz.length)
   const gNum = Math.floor(Math.random()*this.Quiz.length)
   const q = this.Quiz[gNum]
   this.Quiz = this.Quiz.filter(i => i.id != q.id)
   this.QuizQuestion = q
-  console.log(gNum,this.Quiz,q,this.QuizQuestion)
+  // console.log(gNum,this.Quiz,q,this.QuizQuestion)
 }
 
 
 
+getAns(obj:object,str:number){
+  if (this.mutatedQuiz.length === this.num) {
+    return
+  }
+  console.log(this.mutatedQuiz,str)
+  let newObj = {...obj,userAns:str}
+  this.mutatedQuiz.push(newObj)
+}
 
-
-
-
-
-
-
-
-
+getResult(){
+  this.isGetResult = true
+}
 
 
   protected readonly title = signal('quiz-app');
